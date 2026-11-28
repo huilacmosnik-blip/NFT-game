@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Gift Market</title>
+<script src="https://telegram.org"></script>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,sans-serif;background:#0a0a0c;color:#fff;margin:0;padding:14px 14px 85px}
+.hdr{display:flex;justify-content:space-between;align-items:center;background:#141418;padding:12px 16px;border-radius:16px;border:1px solid #24242b;margin-bottom:14px}
+.bal{font-size:20px;font-weight:800;display:flex;align-items:center;gap:6px}
+.ton{width:20px;height:20px;background:#0098ea;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.wbtn{background:#fff;color:#000;border:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:13px}
+.rwrap{position:relative;background:#0f0f13;border:1px solid #24242b;border-radius:18px;height:130px;overflow:hidden;margin-bottom:14px;display:flex;align-items:center}
+.rptr{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 10px #fff;z-index:10;transform:translateX(-50%)}
+.rtrk{display:flex;gap:8px;padding-left:50%}
+.ritm{min-width:100px;height:106px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:6px;text-align:center}
+.mint{position:absolute;top:5px;right:7px;font-size:9px;font-weight:700;color:rgba(255,255,255,0.55)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#141418;border:1px solid #24242b;border-radius:18px;padding:14px;text-align:center}
+.btn{width:100%;padding:11px;border:none;border-radius:11px;background:#fff;color:#000;font-weight:700;font-size:13px;margin-top:8px}
+.btn:disabled{background:#1e1e24;color:#555}
+.upbox{background:#141418;border:1px solid #24242b;border-radius:18px;padding:16px;text-align:center}
+.whwrap{position:relative;width:170px;height:170px;margin:10px auto 14px}
+.wh{width:100%;height:100%;border-radius:50%;border:6px solid #1e1e26;display:flex;align-items:center;justify-content:center}
+.whin{width:130px;height:130px;background:#0a0a0c;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.arr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);border-left:9px solid transparent;border-right:9px solid transparent;border-top:15px solid #fff;z-index:5;transform-origin:50% 95px}
+.mrow{display:flex;gap:8px;margin-bottom:12px}
+.mbtn{flex:1;padding:10px;background:#1a1a20;border:1px solid #2c2c35;color:#fff;border-radius:10px;font-weight:700}
+.mbtn.act{background:#fff;color:#000;border-color:#fff}
+.slot{background:#101014;border:1px dashed #333;border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px}
+.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.icard{border-radius:14px;padding:10px 6px;text-align:center;border:1px solid rgba(255,255,255,0.1);position:relative}
+.icard.sel{border:2px solid #fff}
+.smini{margin-top:6px;width:100%;background:rgba(0,0,0,0.45);color:#fff;border:1px solid rgba(255,255,255,0.15);border-radius:7px;padding:5px;font-size:10px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d0d10;border-top:1px solid #24242b;display:flex;padding:10px;gap:8px;z-index:50}
+.nbtn{flex:1;background:transparent;border:none;color:#7e7e8f;font-size:12px;font-weight:700;padding:8px;border-radius:10px}
+.nbtn.act{background:#1c1c22;color:#fff}
+.tab{display:none}
+.tab.act{display:block}
+.mdl{position:fixed;inset:0;background:rgba(0,0,0,0.88);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.mcard{background:#141418;border:1px solid #333;border-radius:22px;padding:24px;text-align:center;width:100%;max-width:300px}
+</style>
+</head>
+<body>
+<div class="hdr">
+<div><div style="font-size:10px;color:#7e7e8f">WALLET BALANCE</div>
+<div class="bal"><span class="ton">💎</span><span id="bal">10.00</span> TON</div></div>
+<button class="wbtn" onclick="dep()">+ Пополнить</button>
+</div>
+<div id="t-box" class="tab act">
+<div class="rwrap"><div class="rptr"></div>
+<div id="trk" class="rtrk"><div class="ritm" style="background:#18181f"><div style="font-size:32px">🎁</div><div style="font-size:10px;font-weight:700;margin-top:4px">Mystery Box</div></div></div></div>
+<div class="grid" id="blist"></div>
+</div>
+<div id="t-up" class="tab">
+<div class="upbox"><div style="font-weight:800;font-size:15px">GIFT UPGRADE</div>
+<div class="whwrap"><div id="arr" class="arr"></div>
+<div id="whl" class="wh"><div class="whin"><div id="ctxt" style="font-size:24px;font-weight:800">0%</div><div style="font-size:10px;color:#7e7e8f">CHANCE</div></div></div></div>
+<div class="mrow">
+<button class="mbtn act" onclick="setM(2,this)">2x</button>
+<button class="mbtn" onclick="setM(5,this)">5x</button>
+<button class="mbtn" onclick="setM(10,this)">10x</button>
+</div>
+<div id="uinfo" class="slot">Выбери подарок из списка ниже</div>
+<button id="ubtn" class="btn" disabled onclick="runUp()">Улучшить</button>
+</div>
+<div id="uinv" class="igrid"></div>
+</div>
+<div id="t-inv" class="tab">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font-weight:800">Мои подарки (<span id="icnt">0</span>)</span>
+<button class="wbtn" style="padding:6px 10px;font-size:11px" onclick="sellAll()">Продать все</button>
+</div>
+<div id="minv" class="igrid"></div>
+</div>
+<div class="nav">
+<button class="nbtn act" onclick="go('box',this)">Боксы</button>
+<button class="nbtn" onclick="go('up',this)">Апгрейд</button>
+<button class="nbtn" onclick="go('inv',this)">Профиль</button>
+</div>
+<div id="mdl" class="mdl" onclick="clsM()">
+<div class="mcard" id="mbg" onclick="event.stopPropagation()">
+<div id="mnum" style="font-size:11px;color:rgba(255,255,255,0.7);font-weight:700">#0412</div>
+<div id="memj" style="font-size:64px;margin:10px 0">🧢</div>
+<div id="mnm" style="font-size:19px;font-weight:800">Durov's Cap</div>
+<div id="mpr" style="font-size:14px;margin-top:4px;font-weight:700">25.00 TON</div>
+<button class="btn" style="margin-top:16px" onclick="clsM()">Оставить в профиле</button>
+<button class="btn" style="background:rgba(0,0,0,0.4);color:#fff;border:1px solid #444" onclick="sellW()">Продать за TON</button>
+</div>
+</div>
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.expand(); tg.setHeaderColor('#0a0a0c'); tg.setBackgroundColor('#0a0a0c'); }
+
+const G = [
+{id:0,n:"Star Cookie",e:"🍪",p:1,b:"linear-gradient(135deg,#2b241d,#171412)"},
+{id:1,n:"Crystal Ball",e:"🔮",p:2,b:"linear-gradient(135deg,#251d3a,#13111c)"},
+{id:2,n:"Evil Eye",e:"🧿",p:4,b:"linear-gradient(135deg,#16293d,#0f1621)"},
+{id:3,n:"Vintage Cigar",e:"🚬",p:7,b:"linear-gradient(135deg,#38251c,#1a1310)"},
+{id:4,n:"Snoop Cigar",e:"🕶️",p:12,b:"linear-gradient(135deg,#2a2a2e,#121215)"},
+{id:5,n:"Durov's Cap",e:"🧢",p:25,b:"linear-gradient(135deg,#14304a,#0d1824)"},
+{id:6,n:"Swiss Watch",e:"⌚",p:50,b:"linear-gradient(135deg,#3a321d,#1a1710)"},
+{id:7,n:"Astral Shard",e:"💎",p:100,b:"linear-gradient(135deg,#1b3b4b,#0e1d26)"},
+{id:8,n:"Scared Cat",e:"🐱",p:220,b:"linear-gradient(135deg,#3b2038,#1a1019)"},
+{id:9,n:"Plush Pepe",e:"🐸",p:500,b:"linear-gradient(135deg,#1c3b24,#0f1d13)"}
+];
+
+const B = [
+{id:0,n:"Starter Drop",p:2,e:"📦",d:"До Vintage Cigar",it:new Array(0,1,2,3)},
+{id:1,n:"Hype Box",p:6,e:"🧢",d:"Кепка и Снуп Догг",it:new Array(2,3,4,5)},
+{id:2,n:"Whale Vault",p:20,e:"💎",d:"Часы, Shard и Кот",it:new Array(4,5,6,7,8)},
+{id:3,n:"Genesis Pepe",p:60,e:"🐸",d:"Шанс на Plush Pepe",it:new Array(6,7,8,9)}
+];
+
+let st = JSON.parse(localStorage.getItem('gm_v5')) || {bal:10,inv:new Array()};
+let sp = false, lw = null, sel = null, ml = 2;
+
+function sv(){ localStorage.setItem('gm_v5', JSON.stringify(st)); }
+function hp(s='light'){ if(tg?.HapticFeedback) tg.HapticFeedback.impactOccurred(s); }
+function dep(){ st.bal = +(st.bal+5).toFixed(2); hp(); sv(); all(); }
+function rnd(){ return '#'+(Math.floor(Math.random()*8999)+1000); }
+
+function rBox(){
+  let h = '';
+  B.forEach(x => {
+    let dis = (st.bal < x.p || sp) ? 'disabled' : '';
+    h += `<div class="card"><div style="font-size:36px;margin-bottom:6px">${x.e}</div>`;
+    h += `<div style="font-size:14px;font-weight:700">${x.n}</div>`;
+    h += `<div style="font-size:11px;color:#7e7e8f;margin:4px 0 8px">${x.d}</div>`;
+    h += `<button class="btn" ${dis} onclick="opn(${x.id})">${x.p.toFixed(1)} TON</button></div>`;
+  });
+  document.getElementById('blist').innerHTML = h;
+}
+function opn(id){
+  let x = B[id];
+  if(st.bal < x.p || sp) return;
+  st.bal = +(st.bal - x.p).toFixed(2);
+  sp = true; sv(); rBox();
+  document.getElementById('bal').innerText = st.bal.toFixed(2);
+
+  let trk = document.getElementById('trk');
+  trk.style.transition = 'none';
+  trk.style.transform = 'translateX(0px)';
+
+  let wid = x.it[Math.floor(Math.random()*x.it.length)];
+  let wm = rnd();
+  lw = {id:wid, m:wm};
+
+  let h = '';
+  for(let i=0; i<35; i++){
+    let gid = (i===28) ? wid : x.it[Math.floor(Math.random()*x.it.length)];
+    let g = G[gid];
+    h += `<div class="ritm" style="background:${g.b}"><span class="mint">${i===28?wm:rnd()}</span>`;
+    h += `<div style="font-size:32px">${g.e}</div><div style="font-size:10px;font-weight:700;margin-top:4px">${g.n}</div>`;
+    h += `<div style="font-size:10px;color:#ccc">${g.p} TON</div></div>`;
+  }
+  trk.innerHTML = h;
+
+  let sh = -(28*108 + 50 + (Math.floor(Math.random()*40)-20));
+  let vb = setInterval(()=>hp('light'), 140);
+  setTimeout(()=>{
+    trk.style.transition = 'transform 3.5s cubic-bezier(0.12,0.85,0.18,1)';
+    trk.style.transform = `translateX(${sh}px)`;
+  }, 30);
+
+  setTimeout(()=>{
+    clearInterval(vb); hp('heavy');
+    st.inv.push(lw); sv(); sp = false; all();
+    let g = G[wid];
+    document.getElementById('mbg').style.background = g.b;
+    document.getElementById('mnum').innerText = 'COLLECTIBLE ' + wm;
+    document.getElementById('memj').innerText = g.e;
+    document.getElementById('mnm').innerText = g.n;
+    document.getElementById('mpr').innerText = g.p.toFixed(2) + ' TON';
+    document.getElementById('mdl').style.display = 'flex';
+  }, 3650);
+}
+
+function clsM(){ document.getElementById('mdl').style.display = 'none'; }
+function sellW(){
+  if(!lw) return;
+  let i = st.inv.findIndex(v => v.m===lw.m && v.id===lw.id);
+  if(i!==-1){ st.bal = +(st.bal + G[lw.id].p).toFixed(2); st.inv.splice(i,1); sv(); all(); }
+  clsM();
+}
+
+function setM(m, btn){
+  if(sp) return;
+  ml = m;
+  document.querySelectorAll('.mbtn').forEach(b => b.classList.remove('act'));
+  btn.classList.add('act');
+  upUI();
+}
+function selG(i){ if(sp) return; sel = i; hp('light'); rUInv(); upUI(); }
+
+function getT(bid, m){
+  let w = G[bid].p * m, best = G[G.length-1], df = Infinity;
+  for(let i=bid+1; i<G.length; i++){
+    let d = Math.abs(G[i].p - w);
+    if(d < df){ df = d; best = G[i]; }
+  }
+  return best;
+}
+
+function upUI(){
+  let inf = document.getElementById('uinfo'), btn = document.getElementById('ubtn');
+  let wh = document.getElementById('whl'), txt = document.getElementById('ctxt');
+  if(sel===null || !st.inv[sel]){
+    inf.innerHTML = 'Выбери подарок из списка ниже'; btn.disabled = true; txt.innerText = '0%';
+    wh.style.background = 'conic-gradient(#fff 0deg 0deg,#1a1a20 0deg 360deg)'; return;
+  }
+  let bid = st.inv[sel].id, cur = G[bid];
+  if(bid >= G.length-1){ inf.innerHTML = 'Максимальный подарок'; btn.disabled = true; txt.innerText = 'MAX'; return; }
+  let trg = getT(bid, ml);
+  let ch = Math.min(82, Math.max(4, Math.round((cur.p / trg.p)*88)));
+  let dg = (ch/100)*360;
+  wh.style.background = `conic-gradient(#fff 0deg ${dg}deg,#1a1a20 ${dg}deg 360deg)`;
+  txt.innerText = ch + '%';
+  inf.innerHTML = `<b>${cur.e} ${cur.n}</b> (${cur.p} TON) → <b>${trg.e} ${trg.n}</b> (${trg.p} TON)`;
+  btn.disabled = false;
+}
+
+function runUp(){
+  if(sp || sel===null) return;
+  let bid = st.inv[sel].id, cur = G[bid], trg = getT(bid, ml);
+  let ch = Math.min(82, Math.max(4, Math.round((cur.p / trg.p)*88)));
+  sp = true; document.getElementById('ubtn').disabled = true;
+  let win = Math.random()*100 <= ch, wdg = (ch/100)*360;
+  let ang = win ? Math.floor(Math.random()*(wdg-6))+3 : Math.floor(Math.random()*(360-wdg-10))+wdg+5;
+  let arr = document.getElementById('arr');
+  arr.style.transition = 'none'; arr.style.transform = 'translateX(-50%) rotate(0deg)';
+  setTimeout(()=>{ arr.style.transition = 'transform 3s cubic-bezier(0.15,0.85,0.2,1)'; arr.style.transform = `translateX(-50%) rotate(${1440+ang}deg)`; }, 30);
+  setTimeout(()=>{
+    if(win){ hp('heavy'); st.inv[sel] = {id:trg.id, m:rnd()}; document.getElementById('uinfo').innerHTML = `✅ Улучшено до <b>${trg.e} ${trg.n}</b>!`; }
+    else { hp('medium'); st.inv.splice(sel,1); sel = null; document.getElementById('uinfo').innerHTML = `❌ Улучшение не удалось`; }
+    sp = false; sv(); all(); if(win) upUI();
+  }, 3150);
+}
+
+function sellG(i){ if(sp) return; st.bal = +(st.bal+G[st.inv[i].id].p).toFixed(2); st.inv.splice(i,1); if(sel===i) sel=null; hp(); sv(); all(); }
+function sellAll(){ if(sp||!st.inv.length) return; st.inv.forEach(x=>st.bal=+(st.bal+G[x.id].p).toFixed(2)); st.inv=new Array(); sel=null; hp('medium'); sv(); all(); }
+
+function rUInv(){
+  let h = '';
+  st.inv.forEach((x,i) => {
+    let g = G[x.id], s = (sel===i) ? 'sel' : '';
+    h += `<div class="icard ${s}" style="background:${g.b}" onclick="selG(${i})"><span class="mint">${x.m}</span><div style="font-size:28px">${g.e}</div><div style="font-size:10px;font-weight:700">${g.n}</div><div style="font-size:11px;color:#ccc">${g.p} TON</div></div>`;
+  });
+  document.getElementById('uinv').innerHTML = h;
+}
+
+function rMInv(){
+  document.getElementById('icnt').innerText = st.inv.length;
+  let h = '';
+  st.inv.forEach((x,i) => {
+    let g = G[x.id];
+    h += `<div class="icard" style="background:${g.b}"><span class="mint">${x.m}</span><div style="font-size:30px">${g.e}</div><div style="font-size:10px;font-weight:700">${g.n}</div><div style="font-size:11px;color:#ccc">${g.p} TON</div><button class="smini" onclick="sellG(${i})">Продать</button></div>`;
+  });
+  document.getElementById('minv').innerHTML = h;
+}
+
+function go(t, btn){
+  if(sp) return;
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('act'));
+  document.querySelectorAll('.nbtn').forEach(e=>e.classList.remove('act'));
+  document.getElementById('t-'+t).classList.add('act'); btn.classList.add('act'); all();
+}
+
+function all(){ document.getElementById('bal').innerText = st.bal.toFixed(2); rBox(); rUInv(); rMInv(); }
+all();
+</script>
+</body>
+</html>
