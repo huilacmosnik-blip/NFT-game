@@ -107,7 +107,7 @@ body{background:#0b0b0d;color:#fff;padding-bottom:74px;overflow-x:hidden}
 const tg = window.Telegram?.WebApp;
 if(tg){ tg.expand(); tg.setHeaderColor('#111113'); tg.setBackgroundColor('#0b0b0d'); }
 
-const G = [
+const G = new Array(
   {id:0,n:"Розовый мишка",v:"VID_20261129_000429_789.mp4",p:450},
   {id:1,n:"Пасхальный зайка",v:"VID_20261129_003325_186.mp4",p:850},
   {id:2,n:"Шлем Спартанца",v:"VID_20261129_003236_912.mp4",p:1300},
@@ -127,15 +127,15 @@ const G = [
   {id:16,n:"Игрушка Дурова",v:"VID_20261129_000252_119.mp4",p:120000},
   {id:17,n:"Поцелуй лягушки",v:"VID_20261129_003337_234.mp4",p:175000},
   {id:18,n:"Плюшевый Пепе",v:"VID_20261129_000239_826.mp4",p:350000}
-];
-const B = [
-  {id:0,n:"Starter Drop",p:1200,v:"VID_20261129_000429_789.mp4",ids:},
-  {id:1,n:"Hype Box",p:6500,v:"VID_20261129_000447_451.mp4",ids:},
-  {id:2,n:"Luxury Vault",p:28000,v:"VID_20261129_003341_594.mp4",ids:},
-  {id:3,n:"Whale Pepe",p:95000,v:"VID_20261129_000239_826.mp4",ids:}
-];
+);
+const B = new Array(
+  {id:0,n:"Starter Drop",p:1200,v:"VID_20261129_000429_789.mp4",ids:new Array(0,1,2,3,4)},
+  {id:1,n:"Hype Box",p:6500,v:"VID_20261129_000447_451.mp4",ids:new Array(4,5,6,7,8,9)},
+  {id:2,n:"Luxury Vault",p:28000,v:"VID_20261129_003341_594.mp4",ids:new Array(9,10,11,12,13,14)},
+  {id:3,n:"Whale Pepe",p:95000,v:"VID_20261129_000239_826.mp4",ids:new Array(13,14,15,16,17,18)}
+);
 
-let st = JSON.parse(localStorage.getItem('tg_mkt_v2')) || {bal:25000,inv:[]};
+let st = JSON.parse(localStorage.getItem('tg_mkt_v2')) || {bal:25000,inv:new Array()};
 let sp = false, lw = null, sel = null, ml = 2;
 
 function sv(){ localStorage.setItem('tg_mkt_v2', JSON.stringify(st)); }
@@ -237,7 +237,7 @@ function runUp(){
 }
 
 function sellG(i){ if(sp) return; st.bal += G[st.inv[i].id].p; st.inv.splice(i,1); if(sel===i) sel=null; hp(); sv(); all(); }
-function sellAll(){ if(sp || !st.inv.length) return; st.inv.forEach(x=>st.bal += G[x.id].p); st.inv = []; sel = null; hp('medium'); sv(); all(); }
+function sellAll(){ if(sp || !st.inv.length) return; st.inv.forEach(x=>st.bal += G[x.id].p); st.inv = new Array(); sel = null; hp('medium'); sv(); all(); }
 
 function rMkt(){ document.getElementById('mktGrid').innerHTML = G.map(g=>`<div class="g-card" onclick="buyG(${g.id})"><div class="ribbon">МАРКЕТ</div>${media(g.v)}<div class="g-name">${g.n}</div><div class="g-price">⭐ ${fmt(g.p)}</div></div>`).join(''); }
 function rBox(){ document.getElementById('blist').innerHTML = B.map(b=>`<div class="g-card" onclick="openB(${b.id})">${media(b.v)}<div class="g-name">${b.n}</div><div class="g-price">⭐ ${fmt(b.p)}</div></div>`).join(''); }
