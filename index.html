@@ -128,11 +128,11 @@ const G = [
   {id:17,n:"Поцелуй лягушки",v:"VID_20261129_003337_234.mp4",p:175000},
   {id:18,n:"Плюшевый Пепе",v:"VID_20261129_000239_826.mp4",p:350000}
 ];
-  const B = [
-  {id:0,n:"Starter Drop",p:1200,v:"VID_20261129_000429_789.mp4",ids:[0,1,2,3,4,5]},
-  {id:1,n:"Hype Box",p:6500,v:"VID_20261129_000447_451.mp4",ids:[4,5,6,7,8,9,10]},
-  {id:2,n:"Luxury Vault",p:28000,v:"VID_20261129_003341_594.mp4",ids:[9,10,11,12,13,14]},
-  {id:3,n:"Whale Pepe",p:95000,v:"VID_20261129_000239_826.mp4",ids:[13,14,15,16,17,18]}
+const B = [
+  {id:0,n:"Starter Drop",p:1200,v:"VID_20261129_000429_789.mp4",ids:},
+  {id:1,n:"Hype Box",p:6500,v:"VID_20261129_000447_451.mp4",ids:},
+  {id:2,n:"Luxury Vault",p:28000,v:"VID_20261129_003341_594.mp4",ids:},
+  {id:3,n:"Whale Pepe",p:95000,v:"VID_20261129_000239_826.mp4",ids:}
 ];
 
 let st = JSON.parse(localStorage.getItem('tg_mkt_v2')) || {bal:25000,inv:[]};
@@ -183,8 +183,8 @@ function openB(id){
     document.getElementById('mpr').innerText = fmt(g.p);
     document.getElementById('mdl').style.display = 'flex';
   }, 3550);
-  }
-  function clsM(sell){
+}
+function clsM(sell){
   if(sell && lw){ st.bal += G[lw.id].p; st.inv.pop(); }
   lw = null; document.getElementById('mdl').style.display = 'none'; sv(); all();
 }
