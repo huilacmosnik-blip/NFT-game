@@ -6,81 +6,73 @@
 <title>Gift Market</title>
 <script src="https://telegram.org"></script>
 <style>
-*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;background:#111113;color:#fff;margin:0;padding:12px 12px 84px;min-height:100vh;overflow-x:hidden}
-.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.title-main{font-size:18px;font-weight:800}
-.bal-pill{background:#1c1c1f;border:1px solid #2c2c30;padding:6px 12px;border-radius:14px;font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;cursor:pointer}
-.sub-tabs{display:flex;gap:8px;margin-bottom:14px;justify-content:center}
-.stab{padding:7px 16px;border-radius:20px;font-size:13px;font-weight:700;background:#1c1c1f;color:#8e8e93}
-.stab.act{background:#2c2c30;color:#fff}
-.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.g-card{position:relative;background:#1c1c1f;border-radius:16px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;overflow:hidden;border:1px solid rgba(255,255,255,0.06);transition:transform 0.12s}
-.g-card:active{transform:scale(0.95)}
-.g-card.sel{border:2px solid #f59e0b}
-.ribbon{position:absolute;top:11px;right:-22px;background:#22c55e;color:#fff;font-size:8px;font-weight:900;padding:2px 24px;transform:rotate(45deg);letter-spacing:0.5px;box-shadow:0 2px 6px rgba(0,0,0,0.4);z-index:3}
-.g-vid{width:76px;height:76px;object-fit:contain;border-radius:12px;pointer-events:none;margin-bottom:6px}
-.star-pill{background:linear-gradient(180deg,rgba(245,158,11,0.22),rgba(180,83,9,0.28));border:1px solid rgba(245,158,11,0.35);color:#fbbf24;font-size:11px;font-weight:800;padding:4px 10px;border-radius:12px;display:flex;align-items:center;gap:4px;width:92%;justify-content:center}
-.rwrap{position:relative;background:#18181b;border:1px solid #2c2c30;border-radius:18px;height:132px;overflow:hidden;margin-bottom:12px;display:flex;align-items:center}
-.rptr{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fbbf24;box-shadow:0 0 10px #fbbf24;z-index:10;transform:translateX(-50%)}
-.rtrk{display:flex;gap:8px;padding-left:50%}
-.ritm{min-width:100px;height:110px;background:#1c1c1f;border-radius:14px;border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px}
-.box-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.b-card{background:#1c1c1f;border:1px solid #2c2c30;border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.btn{width:100%;padding:11px;border:none;border-radius:12px;background:#f59e0b;color:#000;font-weight:800;font-size:13px;margin-top:8px}
-.btn:disabled{background:#27272a;color:#52525b}
-.panel{background:#1c1c1f;border:1px solid #2c2c30;border-radius:18px;padding:14px;margin-bottom:12px;text-align:center}
-.whwrap{position:relative;width:166px;height:166px;margin:8px auto 12px}
-.wh{width:100%;height:100%;border-radius:50%;border:6px solid #27272a;display:flex;align-items:center;justify-content:center}
-.whin{width:126px;height:126px;background:#111113;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.arr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);border-left:9px solid transparent;border-right:9px solid transparent;border-top:15px solid #fbbf24;z-index:5;transform-origin:50% 93px}
-.mrow{display:flex;gap:8px;margin-bottom:10px}
-.mbtn{flex:1;padding:9px;background:#27272a;border:1px solid #3f3f46;color:#fff;border-radius:10px;font-weight:800}
-.mbtn.act{background:#fbbf24;color:#000;border-color:#fbbf24}
-.smini{margin-top:5px;width:92%;background:#27272a;color:#fff;border:none;border-radius:8px;padding:4px;font-size:10px;font-weight:700}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#161618;border-top:1px solid #27272a;display:flex;padding:8px 6px;gap:4px;z-index:50}
-.nbtn{flex:1;background:transparent;border:none;color:#71717a;font-size:10px;font-weight:700;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.nbtn.act{background:#27272a;color:#fff}
-.tab{display:none}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:#0b0b0d;color:#fff;padding-bottom:74px;overflow-x:hidden}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.92);backdrop-filter:blur(10px);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f1f24}
+.bal{background:#18181d;border:1px solid #2b2b33;padding:6px 12px;border-radius:20px;font-weight:700;font-size:14px;color:#fbbf24;cursor:pointer}
+.stabs{display:flex;gap:8px;padding:10px 14px}
+.stab{padding:6px 14px;border-radius:16px;background:#18181d;color:#9ca3af;font-size:13px;font-weight:600;cursor:pointer}
+.stab.act{background:#2563eb;color:#fff}
+.tab{display:none;padding:0 14px}
 .tab.act{display:block}
-.mdl{position:fixed;inset:0;background:rgba(0,0,0,0.88);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
-.mcard{background:#1c1c1f;border:1px solid #3f3f46;border-radius:22px;padding:22px;text-align:center;width:100%;max-width:290px}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g-card{background:#16161a;border:1px solid #24242b;border-radius:14px;padding:8px;text-align:center;position:relative;overflow:hidden;cursor:pointer}
+.g-card.sel{border-color:#fbbf24;box-shadow:0 0 12px rgba(251,191,36,.25)}
+.ribbon{position:absolute;top:7px;left:-20px;background:#10b981;color:#fff;font-size:8px;font-weight:800;padding:2px 22px;transform:rotate(-45deg)}
+.g-media{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#111115;margin-bottom:6px}
+.g-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.g-price{background:#222228;border-radius:8px;padding:4px 6px;font-size:11px;font-weight:700;color:#fbbf24;display:inline-block}
+.panel{background:#16161a;border:1px solid #24242b;border-radius:16px;padding:14px;margin-bottom:12px;text-align:center}
+.rwrap{position:relative;overflow:hidden;background:#111115;border:1px solid #24242b;border-radius:14px;height:104px;margin-bottom:12px}
+.rptr{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fbbf24;z-index:5;transform:translateX(-50%)}
+.rtrk{display:flex;align-items:center;height:100%;will-change:transform}
+.ritm{min-width:88px;height:88px;margin:0 4px;background:#18181d;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.ritm video,.ritm img{width:54px;height:54px;object-fit:contain}
+.box-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.whwrap{position:relative;width:150px;height:150px;margin:12px auto}
+.wh{width:100%;height:100%;border-radius:50%;background:conic-gradient(#fbbf24 0deg 144deg,#22222a 144deg 360deg);display:flex;align-items:center;justify-content:center}
+.whin{width:112px;height:112px;border-radius:50%;background:#16161a;display:flex;align-items:center;justify-content:center}
+.arr{position:absolute;inset:-6px;pointer-events:none}
+.arr::after{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);border-left:7px solid transparent;border-right:7px solid transparent;border-top:12px solid #fff}
+.mrow{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.mbtn{flex:1;padding:8px;border-radius:10px;border:1px solid #2c2c35;background:#1e1e24;color:#9ca3af;font-weight:700;cursor:pointer}
+.mbtn.act{background:#2563eb;border-color:#3b82f6;color:#fff}
+.btn{width:100%;padding:11px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-weight:700;font-size:14px;cursor:pointer;margin-top:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#121216;border-top:1px solid #1f1f24;display:flex;padding:6px 0;z-index:30}
+.nbtn{flex:1;background:none;border:none;color:#8e8e98;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nbtn.act{color:#3b82f6;font-weight:700}
 </style>
 </head>
 <body>
-<div class="top-bar">
-  <div class="title-main">Купить подарок</div>
-  <div class="bal-pill" onclick="dep()"><span>⭐</span><span id="bal">25000</span><span>+</span></div>
+<div class="top">
+  <div style="font-weight:800;font-size:17px">Gift Market</div>
+  <div class="bal" onclick="addBal()">⭐ <span id="bal">25,000</span> +</div>
+</div>
+<div class="stabs">
+  <div class="stab act" id="s-mkt" onclick="go('mkt')">Все</div>
+  <div class="stab" id="s-box" onclick="go('box')">Кейсы</div>
+  <div class="stab" id="s-up" onclick="go('up')">Апгрейд</div>
 </div>
 
-<div id="t-mkt" class="tab act">
-  <div class="sub-tabs">
-    <div class="stab act">Все</div>
-    <div class="stab" onclick="go('box')">Кейсы</div>
-    <div class="stab" onclick="go('up')">Апгрейд</div>
-  </div>
-  <div class="market-grid" id="mktGrid"></div>
-</div>
+<div id="t-mkt" class="tab act"><div class="market-grid" id="mktGrid"></div></div>
 
 <div id="t-box" class="tab">
-  <div class="rwrap"><div class="rptr"></div>
-    <div id="trk" class="rtrk"><div class="ritm"><div style="font-size:32px">🎁</div><div style="font-size:10px;margin-top:4px">Выбери бокс</div></div></div>
-  </div>
+  <div class="rwrap"><div class="rptr"></div><div id="trk" class="rtrk"><div class="ritm" style="width:100%;color:#9ca3af;font-size:13px">🎁 Выбери бокс ниже</div></div></div>
   <div class="box-grid" id="blist"></div>
 </div>
 
 <div id="t-up" class="tab">
   <div class="panel">
     <div style="font-weight:800;font-size:15px">УЛУЧШЕНИЕ ПОДАРКА</div>
-    <div class="whwrap"><div id="arr" class="arr"></div>
-      <div id="whl" class="wh"><div class="whin"><div id="ctxt" style="font-size:24px;font-weight:900">0%</div><div style="font-size:10px;color:#71717a">ШАНС</div></div></div>
-    </div>
+    <div class="whwrap"><div id="arr" class="arr"></div><div id="whl" class="wh"><div class="whin"><div id="ctxt" style="font-size:24px;font-weight:800">0%</div></div></div></div>
+    <div style="font-size:11px;color:#9ca3af;margin-top:-6px">ШАНС</div>
     <div class="mrow">
       <button class="mbtn act" onclick="setM(2,this)">2x</button>
       <button class="mbtn" onclick="setM(5,this)">5x</button>
       <button class="mbtn" onclick="setM(10,this)">10x</button>
     </div>
-    <div id="uinfo" style="font-size:12px;background:#111113;padding:9px;border-radius:10px;margin-bottom:8px">Выбери подарок из профиля ниже</div>
+    <div id="uinfo" style="font-size:12px;background:#111115;padding:9px;border-radius:10px;color:#d1d5db">Выбери подарок из профиля ниже</div>
     <button id="ubtn" class="btn" disabled onclick="runUp()">Улучшить</button>
   </div>
   <div class="market-grid" id="uinv"></div>
@@ -88,151 +80,123 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;ba
 
 <div id="t-inv" class="tab">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <span style="font-weight:800">Мои подарки (<span id="icnt">0</span>)</span>
-    <button class="bal-pill" onclick="sellAll()">Продать все</button>
+    <div style="font-weight:700;font-size:15px">Мои подарки (<span id="icnt">0</span>)</div>
+    <button onclick="sellAll()" style="background:#ef4444;border:none;color:#fff;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700">Продать все</button>
   </div>
   <div class="market-grid" id="minv"></div>
 </div>
+<div id="mdl" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:50;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#18181d;border:1px solid #2e2e38;border-radius:20px;padding:20px;width:100%;max-width:300px;text-align:center">
+    <div style="font-size:11px;color:#10b981;font-weight:800;margin-bottom:8px">КОЛЛЕКЦИОННЫЙ <span id="mnum">#0001</span></div>
+    <div id="mmed" style="width:120px;height:120px;margin:0 auto 10px"></div>
+    <div id="mnm" style="font-weight:800;font-size:17px;margin-bottom:4px">Подарок</div>
+    <div style="color:#fbbf24;font-weight:800;font-size:16px;margin-bottom:14px">★ <span id="mpr">0</span></div>
+    <button class="btn" onclick="clsM(false)">Оставить себе</button>
+    <button class="btn" style="background:#26262e" onclick="clsM(true)">Продать за ⭐</button>
+  </div>
+</div>
 
 <div class="nav">
-  <button class="nbtn act" id="n-mkt" onclick="go('mkt')"><span>🛍️</span>Маркет</button>
+  <button class="nbtn act" id="n-mkt" onclick="go('mkt')"><span>🛍</span>Маркет</button>
   <button class="nbtn" id="n-box" onclick="go('box')"><span>🎁</span>Кейсы</button>
   <button class="nbtn" id="n-up" onclick="go('up')"><span>⚡</span>Апгрейд</button>
   <button class="nbtn" id="n-inv" onclick="go('inv')"><span>👤</span>Профиль</button>
 </div>
 
-<div id="mdl" class="mdl" onclick="clsM()">
-  <div class="mcard" onclick="event.stopPropagation()">
-    <div id="mnum" style="font-size:11px;color:#a1a1aa;font-weight:700">КОЛЛЕКЦИОННЫЙ #0412</div>
-    <div id="mmedia" style="margin:10px auto"></div>
-    <div id="mnm" style="font-size:18px;font-weight:800">Подарок</div>
-    <div id="mpr" style="font-size:14px;color:#fbbf24;margin-top:4px;font-weight:800">★ 5,000</div>
-    <button class="btn" style="margin-top:14px" onclick="clsM()">Оставить себе</button>
-    <button class="btn" style="background:#27272a;color:#fff" onclick="sellW()">Продать за ⭐</button>
-  </div>
-</div>
 <script>
 const tg = window.Telegram?.WebApp;
-if (tg) { tg.expand(); tg.setHeaderColor('#111113'); tg.setBackgroundColor('#111113'); }
+if(tg){ tg.expand(); tg.setHeaderColor('#111113'); tg.setBackgroundColor('#0b0b0d'); }
 
 const G = [
-{id:0,n:"Розовый мишка",v:"VID_20261129_000429_789.mp4",p:520},
-{id:1,n:"Пасхальный зайка",v:"VID_20261129_003325_186.mp4",p:680},
-{id:2,n:"Шлем Спартанца",v:"VID_20261129_003236_912.mp4",p:890},
-{id:3,n:"Лошадка 2026",v:"VID_20261129_003220_489.mp4",p:1250},
-{id:4,n:"Маска Джейсона",v:"VID_20261129_000444_457.mp4",p:1800},
-{id:5,n:"Череп",v:"VID_20261129_003334_542.mp4",p:2400},
-{id:6,n:"Снуп Догг",v:"VID_20261129_000447_451.mp4",p:3500},
-{id:7,n:"Золотой бицепс",v:"VID_20261129_003243_738.mp4",p:4800},
-{id:8,n:"Рюкзак ТГ",v:"VID_20261129_000243_763.mp4",p:6200},
-{id:9,n:"Статуя Свободы",v:"VID_20261129_003233_175.mp4",p:7900},
-{id:10,n:"Папаха",v:"VID_20261129_003225_195.mp4",p:9500},
-{id:11,n:"Винтажная сигара",v:"IMG_20261129_003330_790.gif",p:11400},
-{id:12,n:"Редо",v:"VID_20261129_000433_760.mp4",p:14221},
-{id:13,n:"Машина Снуп Догга",v:"VID_20261129_000440_268.mp4",p:18500},
-{id:14,n:"Испуганный кот",v:"VID_20261129_003341_594.mp4",p:20599},
-{id:15,n:"Кофта Дурова",v:"VID_20261129_000247_189.mp4",p:28691},
-{id:16,n:"Игрушка Дурова",v:"VID_20261129_000252_119.mp4",p:45000},
-{id:17,n:"Поцелуй лягушки",v:"VID_20261129_003337_234.mp4",p:95658},
-{id:18,n:"Плюшевый Пепе",v:"VID_20261129_000239_826.mp4",p:629849}
+  {id:0,n:"Розовый мишка",v:"VID_20261129_000429_789.mp4",p:450},
+  {id:1,n:"Пасхальный зайка",v:"VID_20261129_003325_186.mp4",p:850},
+  {id:2,n:"Шлем Спартанца",v:"VID_20261129_003236_912.mp4",p:1300},
+  {id:3,n:"Лошадка 2026",v:"VID_20261129_003220_489.mp4",p:1900},
+  {id:4,n:"Маска Джейсона",v:"VID_20261129_000444_457.mp4",p:2600},
+  {id:5,n:"Череп",v:"VID_20261129_003334_542.mp4",p:3400},
+  {id:6,n:"Снуп Догг",v:"VID_20261129_000447_451.mp4",p:4800},
+  {id:7,n:"Золотой бицепс",v:"VID_20261129_003243_738.mp4",p:6500},
+  {id:8,n:"Рюкзак ТГ",v:"VID_20261129_000243_763.mp4",p:8900},
+  {id:9,n:"Статуя Свободы",v:"VID_20261129_003233_175.mp4",p:12500},
+  {id:10,n:"Папаха",v:"VID_20261129_003225_195.mp4",p:17500},
+  {id:11,n:"Винтажная сигара",v:"IMG_20261129_003330_790.gif",p:24000},
+  {id:12,n:"Редо",v:"VID_20261129_000433_760.mp4",p:32000},
+  {id:13,n:"Машина Снуп Догга",v:"VID_20261129_000440_268.mp4",p:45000},
+  {id:14,n:"Испуганный кот",v:"VID_20261129_003341_594.mp4",p:62000},
+  {id:15,n:"Кофта Дурова",v:"VID_20261129_000247_189.mp4",p:85000},
+  {id:16,n:"Игрушка Дурова",v:"VID_20261129_000252_119.mp4",p:120000},
+  {id:17,n:"Поцелуй лягушки",v:"VID_20261129_003337_234.mp4",p:175000},
+  {id:18,n:"Плюшевый Пепе",v:"VID_20261129_000239_826.mp4",p:350000}
+];
+  const B = [
+  {id:0,n:"Starter Drop",p:1200,v:"VID_20261129_000429_789.mp4",ids:[0,1,2,3,4,5]},
+  {id:1,n:"Hype Box",p:6500,v:"VID_20261129_000447_451.mp4",ids:[4,5,6,7,8,9,10]},
+  {id:2,n:"Luxury Vault",p:28000,v:"VID_20261129_003341_594.mp4",ids:[9,10,11,12,13,14]},
+  {id:3,n:"Whale Pepe",p:95000,v:"VID_20261129_000239_826.mp4",ids:[13,14,15,16,17,18]}
 ];
 
-const B = [
-{id:0,n:"Starter Drop",p:1000,v:"VID_20261129_000429_789.mp4",it:new Array(0,1,2,3,4,5)},
-{id:1,n:"Hype Box",p:5000,v:"VID_20261129_000447_451.mp4",it:new Array(5,6,7,8,9,10)},
-{id:2,n:"Luxury Vault",p:18000,v:"VID_20261129_003341_594.mp4",it:new Array(10,11,12,13,14,15)},
-{id:3,n:"Whale Pepe",p:65000,v:"VID_20261129_000239_826.mp4",it:new Array(14,15,16,17,18)}
-];
-
-let st = JSON.parse(localStorage.getItem('tg_mkt_v2')) || {bal:25000,inv:new Array()};
+let st = JSON.parse(localStorage.getItem('tg_mkt_v2')) || {bal:25000,inv:[]};
 let sp = false, lw = null, sel = null, ml = 2;
 
 function sv(){ localStorage.setItem('tg_mkt_v2', JSON.stringify(st)); }
-function hp(s='light'){ if(tg?.HapticFeedback) tg.HapticFeedback.impactOccurred(s); }
-function rnd(){ return '#'+(Math.floor(Math.random()*8999)+1000); }
+function hp(s='light'){ try{ if(tg?.HapticFeedback) tg.HapticFeedback.impactOccurred(s); }catch(e){} }
+function rnd(){ return '#' + (Math.floor(Math.random()*8999)+1000); }
 function fmt(n){ return n.toLocaleString('en-US'); }
-function dep(){ st.bal += 10000; hp('medium'); sv(); all(); }
+function media(v){ return v.endsWith('.gif') ? `<img class="g-media" src="${v}">` : `<video class="g-media" src="${v}" autoplay loop muted playsinline></video>`; }
 
-function media(src, cls='g-vid', sty=''){
-  if(src.endsWith('.gif')) return `<img class="${cls}" style="${sty}" src="${src}">`;
-  return `<video class="${cls}" style="${sty}" src="${src}" autoplay loop muted playsinline></video>`;
+function addBal(){ if(sp) return; st.bal += 25000; hp(); sv(); all(); }
+
+function go(t){
+  if(sp) return;
+  document.querySelectorAll('.tab,.stab,.nbtn').forEach(e=>e.classList.remove('act'));
+  document.getElementById('t-'+t).classList.add('act');
+  document.getElementById('n-'+t).classList.add('act');
+  let s = document.getElementById('s-'+t); if(s) s.classList.add('act');
+  if(t==='up') upUI();
+  all();
 }
 
-function rMkt(){
-  let h = '';
-  G.forEach(g => {
-    h += `<div class="g-card" onclick="buyDirect(${g.id})"><div class="ribbon">МАРКЕТ</div>`;
-    h += media(g.v);
-    h += `<div class="star-pill">⭐ ${fmt(g.p)}+</div></div>`;
-  });
-  document.getElementById('mktGrid').innerHTML = h;
+function buyG(id){
+  if(sp || st.bal < G[id].p) return;
+  st.bal -= G[id].p; st.inv.push({id, m:rnd()}); hp('medium'); sv(); all();
 }
 
-function buyDirect(id){
-  let g = G[id];
-  if(st.bal < g.p){ alert('Недостаточно звёзд! Нажми на баланс ⭐+ сверху'); return; }
-  st.bal -= g.p;
-  let item = {id:g.id, m:rnd()};
-  st.inv.push(item); lw = item; hp('heavy'); sv(); all();
-  openMdl(g, item.m);
-}
-  function rBox(){
-  let h = '';
-  B.forEach(x => {
-    let dis = (st.bal < x.p || sp) ? 'disabled' : '';
-    h += `<div class="b-card">${media(x.v)}`;
-    h += `<div style="font-size:13px;font-weight:800">${x.n}</div>`;
-    h += `<button class="btn" ${dis} onclick="opn(${x.id})">⭐ ${fmt(x.p)}</button></div>`;
-  });
-  document.getElementById('blist').innerHTML = h;
-}
-
-function opn(id){
-  let x = B[id];
-  if(st.bal < x.p || sp) return;
-  st.bal -= x.p; sp = true; sv(); all();
-
-  let trk = document.getElementById('trk');
-  trk.style.transition = 'none'; trk.style.transform = 'translateX(0px)';
-  let wid = x.it[Math.floor(Math.random()*x.it.length)], wm = rnd();
-  lw = {id:wid, m:wm};
-
-  let h = '';
-  for(let i=0; i<35; i++){
-    let gid = (i===28) ? wid : x.it[Math.floor(Math.random()*x.it.length)];
+function openB(id){
+  let b = B[id];
+  if(sp || st.bal < b.p) return;
+  st.bal -= b.p; sp = true; sv(); all();
+  let winId = b.ids[Math.floor(Math.random()*b.ids.length)];
+  let trk = document.getElementById('trk'), h = '';
+  for(let i=0;i<36;i++){
+    let gid = (i===30) ? winId : b.ids[Math.floor(Math.random()*b.ids.length)];
     let g = G[gid];
-    h += `<div class="ritm">${media(g.v, 'g-vid', 'width:64px;height:64px;margin:0')}`;
-    h += `<div style="font-size:10px;color:#fbbf24;font-weight:800;margin-top:4px">⭐ ${fmt(g.p)}</div></div>`;
+    h += `<div class="ritm">${g.v.endsWith('.gif')?`<img src="${g.v}">`:`<video src="${g.v}" autoplay loop muted playsinline></video>`}<div style="font-size:9px;margin-top:2px">${g.n}</div></div>`;
   }
-  trk.innerHTML = h;
-
-  let sh = -(28*108 + 50 + (Math.floor(Math.random()*40)-20));
-  let vb = setInterval(()=>hp('light'), 140);
-  setTimeout(()=>{ trk.style.transition = 'transform 3.4s cubic-bezier(0.12,0.85,0.18,1)'; trk.style.transform = `translateX(${sh}px)`; }, 30);
+  trk.style.transition = 'none'; trk.style.transform = 'translateX(0px)'; trk.innerHTML = h;
+  setTimeout(()=>{ trk.style.transition = 'transform 3.4s cubic-bezier(.12,.85,.22,1)'; trk.style.transform = `translateX(-${30*96 - (trk.parentElement.offsetWidth/2) + 48}px)`; }, 40);
   setTimeout(()=>{
-    clearInterval(vb); hp('heavy');
-    st.inv.push(lw); sv(); sp = false; all();
-    openMdl(G[wid], wm);
+    sp = false; lw = {id:winId, m:rnd()}; st.inv.push(lw); hp('heavy'); sv(); all();
+    let g = G[winId];
+    document.getElementById('mnum').innerText = lw.m;
+    document.getElementById('mmed').innerHTML = media(g.v);
+    document.getElementById('mnm').innerText = g.n;
+    document.getElementById('mpr').innerText = fmt(g.p);
+    document.getElementById('mdl').style.display = 'flex';
   }, 3550);
-}
-
-function openMdl(g, m){
-  document.getElementById('mnum').innerText = 'КОЛЛЕКЦИОННЫЙ ' + m;
-  document.getElementById('mmedia').innerHTML = media(g.v, 'g-vid', 'width:110px;height:110px;margin:0 auto');
-  document.getElementById('mnm').innerText = g.n;
-  document.getElementById('mpr').innerText = '⭐ ' + fmt(g.p);
-  document.getElementById('mdl').style.display = 'flex';
-}
-
-function clsM(){ document.getElementById('mdl').style.display = 'none'; }
-function sellW(){
-  if(!lw) return;
-  let i = st.inv.findIndex(v => v.m===lw.m && v.id===lw.id);
-  if(i!==-1){ st.bal += G[lw.id].p; st.inv.splice(i,1); sv(); all(); }
-  clsM();
   }
-  function setM(m, btn){ if(sp) return; ml = m; document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('act')); btn.classList.add('act'); upUI(); }
-function selG(i){ if(sp) return; sel = i; hp('light'); rUInv(); upUI(); }
+  function clsM(sell){
+  if(sell && lw){ st.bal += G[lw.id].p; st.inv.pop(); }
+  lw = null; document.getElementById('mdl').style.display = 'none'; sv(); all();
+}
+
+function setM(m, el){
+  if(sp) return;
+  ml = m;
+  document.querySelectorAll('.mbtn').forEach(b=>b.classList.remove('act'));
+  el.classList.add('act'); upUI();
+}
+
+function selG(i){ if(sp) return; sel = (sel===i) ? null : i; hp(); upUI(); rUInv(); }
 
 function getT(bid, m){
   let w = G[bid].p * m, best = G[G.length-1], df = Infinity;
@@ -241,62 +205,46 @@ function getT(bid, m){
 }
 
 function upUI(){
-  let inf = document.getElementById('uinfo'), btn = document.getElementById('ubtn'), wh = document.getElementById('whl'), txt = document.getElementById('ctxt');
-  if(sel===null || !st.inv[sel]){ inf.innerHTML = 'Выбери подарок из профиля ниже'; btn.disabled = true; txt.innerText = '0%'; wh.style.background = 'conic-gradient(#fbbf24 0deg 0deg,#27272a 0deg 360deg)'; return; }
+  let inf = document.getElementById('uinfo'), btn = document.getElementById('ubtn');
+  let wh = document.getElementById('whl'), txt = document.getElementById('ctxt');
+  if(sel===null || !st.inv[sel]){ inf.innerHTML = 'Выбери подарок из профиля ниже'; txt.innerText = '0%'; btn.disabled = true; return; }
   let bid = st.inv[sel].id, cur = G[bid];
-  if(bid >= G.length-1){ inf.innerHTML = 'Максимальный подарок'; btn.disabled = true; txt.innerText = 'MAX'; return; }
-  let trg = getT(bid, ml), ch = Math.min(82, Math.max(4, Math.round((cur.p / trg.p)*88))), dg = (ch/100)*360;
-  wh.style.background = `conic-gradient(#fbbf24 0deg ${dg}deg,#27272a ${dg}deg 360deg)`;
+  if(bid >= G.length-1){ inf.innerHTML = 'Максимальный подарок!'; txt.innerText = '0%'; btn.disabled = true; return; }
+  let trg = getT(bid, ml), ch = Math.min(82, Math.max(4, Math.round((cur.p / trg.p) * 90))), wdg = (ch/100)*360;
+  wh.style.background = `conic-gradient(#fbbf24 0deg ${wdg}deg, #22222a ${wdg}deg 360deg)`;
   txt.innerText = ch + '%';
-  inf.innerHTML = `${cur.n} (⭐ ${fmt(cur.p)}) → <b>${trg.n} (⭐ ${fmt(trg.p)})</b>`;
+  inf.innerHTML = `${cur.n} (★ ${fmt(cur.p)}) → <b>${trg.n}</b> (★ ${fmt(trg.p)})`;
   btn.disabled = false;
 }
 
 function runUp(){
-  if(sp || sel===null) return;
-  let bid = st.inv[sel].id, cur = G[bid], trg = getT(bid, ml), ch = Math.min(82, Math.max(4, Math.round((cur.p / trg.p)*88)));
+  if(sp || sel===null || !st.inv[sel]) return;
+  let bid = st.inv[sel].id, cur = G[bid];
+  if(bid >= G.length-1) return;
+  let trg = getT(bid, ml), ch = Math.min(82, Math.max(4, Math.round((cur.p / trg.p) * 90))), wdg = (ch/100)*360;
   sp = true; document.getElementById('ubtn').disabled = true;
-  let win = Math.random()*100 <= ch, wdg = (ch/100)*360;
-  let ang = win ? Math.floor(Math.random()*(wdg-6))+3 : Math.floor(Math.random()*(360-wdg-10))+wdg+5;
+  let win = Math.random()*100 <= ch;
+  let ang = win ? Math.floor(Math.random()*(wdg-6))+3 : Math.floor(Math.random()*(354-wdg))+wdg+3;
   let arr = document.getElementById('arr');
-  arr.style.transition = 'none'; arr.style.transform = 'translateX(-50%) rotate(0deg)';
-  setTimeout(()=>{ arr.style.transition = 'transform 3s cubic-bezier(0.15,0.85,0.2,1)'; arr.style.transform = `translateX(-50%) rotate(${1440+ang}deg)`; }, 30);
+  arr.style.transition = 'none'; arr.style.transform = 'rotate(0deg)';
+  setTimeout(()=>{ arr.style.transition = 'transform 3s cubic-bezier(.15,.85,.25,1)'; arr.style.transform = `rotate(${1800+ang}deg)`; }, 30);
   setTimeout(()=>{
-    if(win){ hp('heavy'); st.inv[sel] = {id:trg.id, m:rnd()}; document.getElementById('uinfo').innerHTML = `✅ Улучшено до <b>${trg.n}</b>!`; }
-    else { hp('medium'); st.inv.splice(sel,1); sel = null; document.getElementById('uinfo').innerHTML = `❌ Сгорело`; }
-    sp = false; sv(); all(); if(win) upUI();
+    sp = false;
+    if(win){ hp('heavy'); st.inv[sel] = {id:trg.id, m:rnd()}; }
+    else { hp('medium'); st.inv.splice(sel,1); sel = null; }
+    sv(); all(); upUI();
   }, 3150);
 }
 
 function sellG(i){ if(sp) return; st.bal += G[st.inv[i].id].p; st.inv.splice(i,1); if(sel===i) sel=null; hp(); sv(); all(); }
-function sellAll(){ if(sp||!st.inv.length) return; st.inv.forEach(x=>st.bal+=G[x.id].p); st.inv=new Array(); sel=null; hp('medium'); sv(); all(); }
+function sellAll(){ if(sp || !st.inv.length) return; st.inv.forEach(x=>st.bal += G[x.id].p); st.inv = []; sel = null; hp('medium'); sv(); all(); }
 
-function rUInv(){
-  let h = '';
-  st.inv.forEach((x,i) => { let g = G[x.id], s = (sel===i) ? 'sel' : ''; h += `<div class="g-card ${s}" onclick="selG(${i})">${media(g.v)}<div class="star-pill">⭐ ${fmt(g.p)}</div></div>`; });
-  document.getElementById('uinv').innerHTML = h;
-}
+function rMkt(){ document.getElementById('mktGrid').innerHTML = G.map(g=>`<div class="g-card" onclick="buyG(${g.id})"><div class="ribbon">МАРКЕТ</div>${media(g.v)}<div class="g-name">${g.n}</div><div class="g-price">⭐ ${fmt(g.p)}</div></div>`).join(''); }
+function rBox(){ document.getElementById('blist').innerHTML = B.map(b=>`<div class="g-card" onclick="openB(${b.id})">${media(b.v)}<div class="g-name">${b.n}</div><div class="g-price">⭐ ${fmt(b.p)}</div></div>`).join(''); }
+function rUInv(){ document.getElementById('uinv').innerHTML = st.inv.map((x,i)=>{ let g=G[x.id]; return `<div class="g-card ${sel===i?'sel':''}" onclick="selG(${i})">${media(g.v)}<div class="g-name">${g.n}</div><div class="g-price">⭐ ${fmt(g.p)}</div></div>`; }).join(''); }
+function rMInv(){ document.getElementById('icnt').innerText = st.inv.length; document.getElementById('minv').innerHTML = st.inv.map((x,i)=>{ let g=G[x.id]; return `<div class="g-card">${media(g.v)}<div class="g-name">${g.n} <span style="color:#6b7280">${x.m}</span></div><div class="g-price" onclick="sellG(${i})">Продать ⭐${fmt(g.p)}</div></div>`; }).join(''); }
 
-function rMInv(){
-  document.getElementById('icnt').innerText = st.inv.length;
-  let h = '';
-  st.inv.forEach((x,i) => { let g = G[x.id]; h += `<div class="g-card"><div class="ribbon">МАРКЕТ</div>${media(g.v)}<div class="star-pill">⭐ ${fmt(g.p)}</div><button class="smini" onclick="sellG(${i})">Продать</button></div>`; });
-  document.getElementById('minv').innerHTML = h;
-}
-
-function go(t){
-  if(sp) return;
-  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('act'));
-  document.querySelectorAll('.nbtn').forEach(e=>e.classList.remove('act'));
-  document.getElementById('t-'+t).classList.add('act');
-  document.getElementById('n-'+t).classList.add('act');
-  all();
-}
-
-function all(){
-  document.getElementById('bal').innerText = fmt(st.bal);
-  rMkt(); rBox(); rUInv(); rMInv();
-}
+function all(){ document.getElementById('bal').innerText = fmt(st.bal); rMkt(); rBox(); rUInv(); rMInv(); }
 all();
 </script>
 </body>
